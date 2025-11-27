@@ -110,6 +110,14 @@ class LiteLLMAIHandler(BaseAiHandler):
         if get_settings().get("CODESTRAL.KEY", None):
             os.environ["CODESTRAL_API_KEY"] = get_settings().get("CODESTRAL.KEY")
 
+        # Support watsonx models
+        if get_settings().get("WATSONX.API_KEY", None):
+            os.environ["WATSONX_API_KEY"] = get_settings().get("WATSONX.API_KEY")
+        if get_settings().get("WATSONX.PROJECT_ID", None):
+            os.environ["WATSONX_PROJECT_ID"] = get_settings().get("WATSONX.PROJECT_ID")
+        if get_settings().get("WATSONX.URL", None):
+            os.environ["WATSONX_URL"] = get_settings().get("WATSONX.URL")
+
         # Check for Azure AD configuration
         if get_settings().get("AZURE_AD.CLIENT_ID", None):
             self.azure = True

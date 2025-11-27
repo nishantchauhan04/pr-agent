@@ -350,6 +350,36 @@ key = "..." # your openrouter api key
 
 (you can obtain an Openrouter API key from [here](https://openrouter.ai/settings/keys))
 
+### IBM watsonx.ai
+
+To use models from IBM watsonx.ai, set the following:
+
+```toml
+[config] # in configuration.toml
+model = "watsonx/ibm/granite-34b-code-instruct"
+fallback_models = ["watsonx/ibm/granite-13b-chat-v2"]
+```
+
+And set your credentials in `.secrets.toml`:
+
+```toml
+[watsonx] # in .secrets.toml
+api_key = "..."     # your IBM watsonx.ai API key
+project_id = "..."  # your watsonx.ai project ID
+url = "https://us-south.ml.cloud.ibm.com"  # the watsonx.ai API endpoint
+```
+
+Available watsonx models include:
+
+- `watsonx/ibm/granite-34b-code-instruct` - IBM Granite code model
+- `watsonx/ibm/granite-13b-chat-v2` - IBM Granite chat model
+- `watsonx/meta-llama/llama-3-8b-instruct` - Meta Llama 3 8B
+- `watsonx/meta-llama/llama-3-70b-instruct` - Meta Llama 3 70B
+- `watsonx/meta-llama/llama-3-405b-instruct` - Meta Llama 3 405B
+- `watsonx/mistralai/mistral-large` - Mistral Large
+
+You can obtain watsonx.ai credentials from the [IBM Cloud console](https://cloud.ibm.com/). See [litellm watsonx documentation](https://docs.litellm.ai/docs/providers/watsonx) for more details.
+
 ### Custom models
 
 If the relevant model doesn't appear [here](https://github.com/Codium-ai/pr-agent/blob/main/pr_agent/algo/__init__.py), you can still use it as a custom model:
